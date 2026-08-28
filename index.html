@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow - Home</title>
+
+    <style>
+        :root {
+            --bg: #f4f7ff;
+            --panel: #ffffff;
+            --panel-soft: #eef3ff;
+            --primary: #4f46e5;
+            --primary-dark: #312e81;
+            --heading: #1f2937;
+            --text: #475569;
+            --border: rgba(79, 70, 229, 0.12);
+            --shadow: rgba(15, 23, 42, 0.08);
+            --nav: #111827;
+            --footer: #0f172a;
+        }
+         * {                                              
+             margin: 0;
+            padding: 0;
+             box-sizing: border-box;
+             }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f8faff 0%, #eef3ff 100%);
+            color: var(--heading);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        header {
+            background: rgba(17, 24, 39, 0.96);
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 25px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo h1 {
+            font-size: 1.9rem;
+            letter-spacing: 0.04em;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+        }
+
+        nav a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #8b5cf6;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 14px 24px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 12px 25px rgba(79, 70, 229, 0.25);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .banner {
+            max-width: 1200px;
+            width: min(1200px, calc(100% - 48px));
+            margin: 0 auto;
+            min-height: 450px;
+            padding: 60px 0;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr 0.8fr;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .banner-text {
+            padding-right: 10px;
+        }
+
+        .banner-text h2 {
+            font-size: clamp(2.2rem, 4vw, 4rem);
+            line-height: 1.1;
+            margin-bottom: 18px;
+        }
+
+        .banner-text p {
+            color: var(--text);
+            font-size: 1.08rem;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .banner-visual {
+            display: flex;
+            justify-content: center;
+        }
+
+        .banner-visual img {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 18px 35px var(--shadow);
+        }
+
+        .hero-card,
+        .feature-card,
+        .task-form-section,
+        .task-list-section,
+        .stat-card,
+        .about-section,
+        .how-it-works,
+        .technologies,
+        .step,
+        .task-item {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 14px 28px var(--shadow);
+        }
+
+        .hero-card {
+            width: 100%;
+            padding: 24px 20px;
+        }
+
+        .hero-card h3 {
+            margin-bottom: 18px;
+            font-size: 1.5rem;
+        }
+
+        .sample-task {
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            background: var(--panel-soft);
+            border-radius: 12px;
+            border: 1px solid rgba(79, 70, 229, 0.08);
+            font-weight: 600;
+        }
+
+        .sample-task.completed {
+            text-decoration: line-through;
+            opacity: 0.7;
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        .features {
+            max-width: 1200px;
+            width: min(1200px, calc(100% - 48px));
+            margin: 0 auto 50px;
+            padding: 30px 0 0;
+        }
+
+        .features h2 {
+            margin-bottom: 26px;
+            font-size: clamp(2rem, 3vw, 2.6rem);
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .feature-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.35rem;
+        }
+
+        .feature-card p {
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        footer {
+            background: var(--footer);
+            color: white;
+            text-align: center;
+            padding: 20px 15px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .feature-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <h1>TaskFlow</h1>
+        </div>
+
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="tasks.html">My Tasks</a>
+            <a href="about.htm">About</a>
+        </nav>
+    </header>
+
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Banner Section -->
+        <section class="banner">
+
+            <div class="banner-text">
+                <h2>Plan Your Day</h2>
+
+                <p>
+                    Track tasks, stay on top of your routine,
+                    and get more done every day.
+                </p>
+
+                <a href="tasks.html" class="btn">
+                    Get Started
+                </a>
+            </div>
+
+            <div class="banner-visual">
+                <img
+                    src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80"
+                    alt="Organized productivity workspace"
+                >
+            </div>
+
+            <div class="hero-card">
+                <h3>Today's Plan</h3>
+
+                <div class="sample-task completed">
+                    <span>✓ Finish Assignment</span>
+                </div>
+
+                <div class="sample-task">
+                    <span>Study JavaScript</span>
+                </div>
+
+                <div class="sample-task">
+                    <span>Go to the Gym</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Features Section -->
+        <section class="features">
+
+            <h2>Why Use TaskFlow?</h2>
+
+            <div class="feature-container">
+
+                <article class="feature-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
+                        alt="Writing tasks on paper"
+                    >
+                    <h3>📝 Add Tasks</h3>
+                    <p>
+                        Add all your important daily tasks in one place.
+                    </p>
+                </article>
+
+
+                <article class="feature-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80"
+                        alt="Team planning and organization"
+                    >
+                    <h3>✅ Stay Organized</h3>
+                    <p>
+                        Keep track of completed and pending tasks.
+                    </p>
+                </article>
+
+
+                <article class="feature-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80"
+                        alt="Productive work meeting"
+                    >
+                    <h3>🚀 Be Productive</h3>
+                    <p>
+                        Manage your time and complete your work efficiently.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 TaskFlow | To-Do Task Management System</p>
+    </footer>
+
+</body>
+</html>
